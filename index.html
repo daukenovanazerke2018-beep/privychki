@@ -13,6 +13,15 @@
       <p class="eyebrow">МАЛЕНЬКИЕ ШАГИ КАЖДЫЙ ДЕНЬ</p>
       <h1>Мои привычки</h1>
       <p id="today" class="muted"></p>
+      <div id="periods" class="periods" role="group" aria-label="Период просмотра">
+        <button type="button" data-days="1" aria-pressed="true">Сегодня</button>
+        <button type="button" data-days="7" aria-pressed="false">7 дней</button>
+        <button type="button" data-days="14" aria-pressed="false">14 дней</button>
+        <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+      </div>
+      <label for="history-date">Дата</label>
+      <input id="history-date" type="date" min="0001-01-01" aria-describedby="date-error">
+      <p id="date-error" class="error" role="alert" hidden></p>
     </header>
 
     <section class="panel" aria-labelledby="list-title">
@@ -20,7 +29,9 @@
         <h2 id="list-title">Сегодня</h2>
         <p id="summary" role="status">Выполнено сегодня: 0 из 0</p>
       </div>
+      <p id="date-range" class="muted"></p>
       <p id="empty" class="empty">Пока нет привычек. Добавьте первую ниже.</p>
+      <p id="no-records" class="empty" hidden>За этот период выполнений нет</p>
       <ul id="habit-list" aria-label="Список привычек"></ul>
     </section>
 
@@ -38,5 +49,14 @@
     <p id="storage-error" class="error" role="alert" hidden></p>
     <footer>Ваши привычки сохраняются в этом браузере.</footer>
   </main>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
+    <h2 id="delete-title">Вы действительно хотите удалить эту привычку?</h2>
+    <p id="delete-name" class="habit-name"></p>
+    <p id="delete-warning">Все её отметки выполнения будут удалены. Восстановить их нельзя</p>
+    <div class="dialog-actions">
+      <button id="cancel-delete" type="button" class="secondary" autofocus>Отмена</button>
+      <button id="confirm-delete" type="button" class="danger">Удалить</button>
+    </div>
+  </dialog>
 </body>
 </html>

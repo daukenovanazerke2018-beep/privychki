@@ -24,6 +24,10 @@ ul:empty { margin: 0; }
 .habit { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid #dce4dc; border-radius: 12px; }
 .habit + .habit { margin-top: 12px; }
 .habit-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.habit-content { min-width: 0; flex: 1; }
+.habit-status { color: #5d6e65; font-size: 0.875rem; margin-top: 6px; }
+.habit-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.history-dates { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; color: #5d6e65; font-size: 0.875rem; }
 .habit.done { background: #edf5ec; border-color: #b9d3b6; }
 .habit.done .habit-name { color: #395c3e; }
 button, input { font: inherit; min-height: 48px; min-width: 44px; border-radius: 10px; }
@@ -38,6 +42,20 @@ input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px soli
 input[aria-invalid="true"] { border-color: #a12b2b; }
 .error { color: #a12b2b; margin-top: 10px; }
 footer { font-size: 0.8rem; text-align: center; padding-top: 4px; }
+.periods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.periods button, .secondary { background: #fff; color: #315c42; border-color: #a9b8ac; }
+.periods button:hover, .secondary:hover { background: #edf5ec; }
+.periods button[aria-pressed="true"] { background: #315c42; color: #fff; border-color: #315c42; }
+#history-date { display: block; width: 100%; max-width: 240px; }
+#date-range { font-size: 0.875rem; margin-top: 8px; }
+.danger { background: #9b3030; color: #fff; }
+.danger:hover { background: #7d2424; }
+.delete-button { background: #fff; color: #912e2e; border-color: #d9b3b3; }
+.delete-button:hover { background: #fff0f0; }
+dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; border: 1px solid #dce4dc; border-radius: 20px; padding: 24px; color: #233c35; }
+dialog::backdrop { background: rgb(25 45 35 / 45%); }
+dialog p { margin-top: 16px; overflow-wrap: anywhere; }
+.dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 [hidden] { display: none !important; }
 
 @media (max-width: 520px) {
@@ -46,4 +64,5 @@ footer { font-size: 0.8rem; text-align: center; padding-top: 4px; }
   .form-row { flex-direction: column; }
   .habit { align-items: stretch; flex-direction: column; gap: 12px; }
   .habit button { align-self: flex-start; max-width: 100%; }
+  .habit-actions { width: 100%; }
 }
