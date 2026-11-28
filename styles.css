@@ -26,19 +26,24 @@ ul:empty { margin: 0; }
 .habit-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
 .habit-content { min-width: 0; flex: 1; }
 .habit-status { color: #5d6e65; font-size: 0.875rem; margin-top: 6px; }
-.habit-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.habit-actions { display: flex; flex: 0 1 320px; min-width: 0; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.category-group { margin-top: 24px; }
+.category-group h3 { font-size: 1rem; margin: 0; }
+.category-empty { color: #5d6e65; margin-top: 12px; font-size: 0.875rem; }
 .history-dates { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; color: #5d6e65; font-size: 0.875rem; }
 .habit.done { background: #edf5ec; border-color: #b9d3b6; }
 .habit.done .habit-name { color: #395c3e; }
-button, input { font: inherit; min-height: 48px; min-width: 44px; border-radius: 10px; }
+button, input, select { font: inherit; min-height: 48px; min-width: 44px; border-radius: 10px; }
 button { border: 1px solid transparent; padding: 10px 18px; background: #315c42; color: #fff; cursor: pointer; font-weight: 600; }
 button:hover { background: #244b33; }
 button:disabled { cursor: default; background: #dcebd9; color: #315539; border-color: #b9d3b6; }
 .habit button { flex-shrink: 0; font-size: 0.875rem; }
-button:focus-visible, input:focus-visible { outline: 3px solid #9c6f23; outline-offset: 3px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9c6f23; outline-offset: 3px; }
 label { display: block; margin: 18px 0 8px; font-size: 0.9rem; font-weight: 600; }
 .form-row { display: flex; gap: 12px; }
-input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #a9b8ac; background: #fff; color: #233c35; }
+input, select { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #a9b8ac; background: #fff; color: #233c35; }
+input { flex: 1; }
+#habit-category { max-width: 240px; }
 input[aria-invalid="true"] { border-color: #a12b2b; }
 .error { color: #a12b2b; margin-top: 10px; }
 footer { font-size: 0.8rem; text-align: center; padding-top: 4px; }
@@ -64,5 +69,5 @@ dialog p { margin-top: 16px; overflow-wrap: anywhere; }
   .form-row { flex-direction: column; }
   .habit { align-items: stretch; flex-direction: column; gap: 12px; }
   .habit button { align-self: flex-start; max-width: 100%; }
-  .habit-actions { width: 100%; }
+  .habit-actions { flex-basis: auto; width: 100%; justify-content: flex-start; }
 }

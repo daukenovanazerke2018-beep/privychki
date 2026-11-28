@@ -4,6 +4,7 @@
   const storageKey = "privychki.habits.v1";
   const form = document.querySelector("#habit-form");
   const input = document.querySelector("#habit-name");
+  const categoryInput = document.querySelector("#habit-category");
   const nameError = document.querySelector("#name-error");
   const storageError = document.querySelector("#storage-error");
   const list = document.querySelector("#habit-list");
@@ -17,6 +18,17 @@
   const listTitle = document.querySelector("#list-title");
   const noRecords = document.querySelector("#no-records");
   const deleteDialog = document.querySelector("#delete-dialog");
+  const editDialog = document.querySelector("#edit-dialog");
+  const editForm = document.querySelector("#edit-form");
+  const editName = document.querySelector("#edit-name");
+  const editCategory = document.querySelector("#edit-category");
+  const editError = document.querySelector("#edit-error");
+  const categoryLists = {
+    useful: document.querySelector("#useful-list"),
+    harmful: document.querySelector("#harmful-list")
+  };
+  let editingId = null;
+  let editOpenerId = null;
   let days = 1;
   let selectedDate = "";
   let pendingDeleteId = null;
@@ -34,16 +46,20 @@
     storageError.hidden = false;
   }
 
+  function isCategory(value) {
+    return value === "useful" || value === "harmful";
+  }
+
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
     if (!Array.isArray(saved) || !saved.every(habit =>
       habit && typeof habit.id === "string" && typeof habit.name === "string" &&
-      habit.name.trim() && Array.isArray(habit.dates) &&
+      habit.name.trim() && (habit.category === undefined || isCategory(habit.category)) && Array.isArray(habit.dates) &&
       habit.dates.every(date => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date))
     ) || new Set(saved.map(habit => habit.id)).size !== saved.length) {
       throw new Error("Invalid saved habits");
     }
-    habits = saved;
+    habits = saved.map(habit => ({ ...habit, category: habit.category ?? "useful" }));
   } catch {
     showStorageError("Не удалось прочитать привычки. Обновите страницу или проверьте доступ к хранилищу браузера.");
   }
@@ -70,11 +86,71 @@
     return !Number.isNaN(date.getTime()) && localDate(date) === key;
   }
 
-  function focusAfterRender(id) {
-    const item = [...list.children].find(entry => entry.dataset.id === id);
-    const target = item?.querySelector(".delete-button") || list.querySelector(".delete-button") || input;
+  function focusAfterRender(id, selector = ".delete-button") {
+    const item = [...list.querySelectorAll(".habit")].find(entry => entry.dataset.id === id);
+    const target = item?.querySelector(selector) || list.querySelector(selector) || input;
     target.focus();
   }
+
+  function openEdit(habit) {
+    if (editDialog.open) return;
+    editingId = habit.id;
+    editOpenerId = habit.id;
+    editName.value = habit.name;
+    editCategory.value = habit.category;
+    editError.hidden = true;
+    editName.removeAttribute("aria-invalid");
+    editDialog.showModal();
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    editDialog.close();
+    focusAfterRender(editOpenerId, ".edit-button");
+  }
+
+  document.querySelector("#cancel-edit").addEventListener("click", cancelEdit);
+  editDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    cancelEdit();
+  });
+  editDialog.addEventListener("close", () => {
+    if (editDialog.open || editingId === null) return;
+    editingId = null;
+    focusAfterRender(editOpenerId, ".edit-button");
+  });
+  editName.addEventListener("input", () => {
+    editName.removeAttribute("aria-invalid");
+    editError.hidden = true;
+  });
+  editForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!editDialog.open || editingId === null) return;
+    const name = editName.value.trim();
+    if (!name || !isCategory(editCategory.value)) {
+      editError.textContent = name ? "Выберите категорию" : "Введите название привычки";
+      editError.hidden = false;
+      if (!name) editName.setAttribute("aria-invalid", "true");
+      (name ? editCategory : editName).focus();
+      return;
+    }
+    const id = editingId;
+    const current = habits.find(habit => habit.id === id);
+    if (!current) { cancelEdit(); return; }
+    const next = habits.map(habit => habit.id === id
+      ? { ...habit, name, category: editCategory.value }
+      : habit);
+    const errorMessage = "Не удалось сохранить изменения. Попробуйте ещё раз";
+    if (!save(next, errorMessage)) {
+      editError.textContent = errorMessage;
+      editError.hidden = false;
+      return;
+    }
+    editingId = null;
+    render();
+    editDialog.close();
+    focusAfterRender(id, ".edit-button");
+  });
 
   function openDelete(habit) {
     if (deleteDialog.open) return;
@@ -96,7 +172,7 @@
     cancelDelete();
   });
   deleteDialog.addEventListener("close", () => {
-    if (deleteDialog.open) return;
+    if (deleteDialog.open || pendingDeleteId === null) return;
     pendingDeleteId = null;
     focusAfterRender(deleteOpenerId);
   });
@@ -137,7 +213,10 @@
     });
     empty.hidden = habits.length > 0;
     noRecords.hidden = isToday || habits.length === 0 || completed > 0;
-    list.replaceChildren();
+    Object.entries(categoryLists).forEach(([category, categoryList]) => {
+      categoryList.replaceChildren();
+      document.querySelector(`#${category}-empty`).hidden = habits.length === 0 || habits.some(habit => habit.category === category);
+    });
 
     habits.forEach(habit => {
       const dates = datesFor(habit);
@@ -200,6 +279,13 @@
         actions.append(button);
       }
       const deleteButton = document.createElement("button");
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "edit-button secondary";
+      editButton.textContent = "Изменить";
+      editButton.setAttribute("aria-label", `Изменить: ${habit.name}`);
+      editButton.addEventListener("click", () => openEdit(habit));
+      actions.append(editButton);
       deleteButton.type = "button";
       deleteButton.className = "delete-button";
       deleteButton.textContent = "Удалить";
@@ -207,7 +293,7 @@
       deleteButton.addEventListener("click", () => openDelete(habit));
       actions.append(deleteButton);
       item.append(content, actions);
-      list.append(item);
+      categoryLists[habit.category].append(item);
     });
     scheduleMidnight();
   }
@@ -260,11 +346,13 @@
       input.focus();
       return;
     }
+    if (!isCategory(categoryInput.value)) return;
     let id;
     do { id = `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
     while (habits.some(habit => habit.id === id));
-    if (save([...habits, { id, name, dates: [] }])) {
+    if (save([...habits, { id, name, category: categoryInput.value, dates: [] }])) {
       input.value = "";
+      categoryInput.value = "useful";
       nameError.hidden = true;
       input.removeAttribute("aria-invalid");
       render();

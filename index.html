@@ -32,12 +32,28 @@
       <p id="date-range" class="muted"></p>
       <p id="empty" class="empty">Пока нет привычек. Добавьте первую ниже.</p>
       <p id="no-records" class="empty" hidden>За этот период выполнений нет</p>
-      <ul id="habit-list" aria-label="Список привычек"></ul>
+      <div id="habit-list">
+        <section class="category-group" aria-labelledby="useful-title">
+          <h3 id="useful-title">Полезные</h3>
+          <p id="useful-empty" class="category-empty">В этой категории пока нет привычек</p>
+          <ul id="useful-list" aria-labelledby="useful-title"></ul>
+        </section>
+        <section class="category-group" aria-labelledby="harmful-title">
+          <h3 id="harmful-title">Вредные</h3>
+          <p id="harmful-empty" class="category-empty">В этой категории пока нет привычек</p>
+          <ul id="harmful-list" aria-labelledby="harmful-title"></ul>
+        </section>
+      </div>
     </section>
 
     <section class="panel" aria-labelledby="add-title">
       <h2 id="add-title">Новая привычка</h2>
       <form id="habit-form" novalidate>
+        <label for="habit-category">Категория</label>
+        <select id="habit-category" name="category">
+          <option value="useful">Полезные</option>
+          <option value="harmful">Вредные</option>
+        </select>
         <label for="habit-name">Название привычки</label>
         <div class="form-row">
           <input id="habit-name" name="habit" type="text" placeholder="Например, читать 20 минут" required aria-describedby="name-error">
@@ -57,6 +73,23 @@
       <button id="cancel-delete" type="button" class="secondary" autofocus>Отмена</button>
       <button id="confirm-delete" type="button" class="danger">Удалить</button>
     </div>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <h2 id="edit-title">Изменить привычку</h2>
+    <form id="edit-form" novalidate>
+      <label for="edit-name">Название привычки</label>
+      <input id="edit-name" name="name" type="text" required autofocus aria-describedby="edit-error">
+      <label for="edit-category">Категория</label>
+      <select id="edit-category" name="category">
+        <option value="useful">Полезные</option>
+        <option value="harmful">Вредные</option>
+      </select>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-edit" type="button" class="secondary">Отмена</button>
+        <button type="submit">Сохранить</button>
+      </div>
+    </form>
   </dialog>
 </body>
 </html>
