@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #233c35;
+  background: #f4f6f2;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+header { margin-bottom: 28px; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -0.04em; margin: 6px 0; }
+h2 { font-size: 1.2rem; margin: 0; }
+p { margin: 0; }
+.eyebrow { color: #516a5c; font-size: 0.75rem; letter-spacing: 0.1em; font-weight: 700; }
+.muted, footer { color: #5d6e65; }
+.panel { background: #fff; border: 1px solid #dce4dc; border-radius: 20px; padding: 24px; margin-bottom: 20px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+#summary { color: #476251; font-size: 0.9rem; }
+.empty { padding: 28px 0 8px; color: #5d6e65; }
+ul { padding: 0; margin: 20px 0 0; list-style: none; }
+ul:empty { margin: 0; }
+.habit { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid #dce4dc; border-radius: 12px; }
+.habit + .habit { margin-top: 12px; }
+.habit-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.habit.done { background: #edf5ec; border-color: #b9d3b6; }
+.habit.done .habit-name { color: #395c3e; }
+button, input { font: inherit; min-height: 48px; min-width: 44px; border-radius: 10px; }
+button { border: 1px solid transparent; padding: 10px 18px; background: #315c42; color: #fff; cursor: pointer; font-weight: 600; }
+button:hover { background: #244b33; }
+button:disabled { cursor: default; background: #dcebd9; color: #315539; border-color: #b9d3b6; }
+.habit button { flex-shrink: 0; font-size: 0.875rem; }
+button:focus-visible, input:focus-visible { outline: 3px solid #9c6f23; outline-offset: 3px; }
+label { display: block; margin: 18px 0 8px; font-size: 0.9rem; font-weight: 600; }
+.form-row { display: flex; gap: 12px; }
+input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #a9b8ac; background: #fff; color: #233c35; }
+input[aria-invalid="true"] { border-color: #a12b2b; }
+.error { color: #a12b2b; margin-top: 10px; }
+footer { font-size: 0.8rem; text-align: center; padding-top: 4px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 520px) {
+  main { padding: 28px 16px; }
+  .panel { padding: 20px; }
+  .form-row { flex-direction: column; }
+  .habit { align-items: stretch; flex-direction: column; gap: 12px; }
+  .habit button { align-self: flex-start; max-width: 100%; }
+}

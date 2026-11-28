@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои привычки</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">МАЛЕНЬКИЕ ШАГИ КАЖДЫЙ ДЕНЬ</p>
+      <h1>Мои привычки</h1>
+      <p id="today" class="muted"></p>
+    </header>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="section-heading">
+        <h2 id="list-title">Сегодня</h2>
+        <p id="summary" role="status">Выполнено сегодня: 0 из 0</p>
+      </div>
+      <p id="empty" class="empty">Пока нет привычек. Добавьте первую ниже.</p>
+      <ul id="habit-list" aria-label="Список привычек"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Новая привычка</h2>
+      <form id="habit-form" novalidate>
+        <label for="habit-name">Название привычки</label>
+        <div class="form-row">
+          <input id="habit-name" name="habit" type="text" placeholder="Например, читать 20 минут" required aria-describedby="name-error">
+          <button type="submit">Добавить</button>
+        </div>
+        <p id="name-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+    <p id="storage-error" class="error" role="alert" hidden></p>
+    <footer>Ваши привычки сохраняются в этом браузере.</footer>
+  </main>
+</body>
+</html>
