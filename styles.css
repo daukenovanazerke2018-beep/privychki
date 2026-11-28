@@ -47,7 +47,8 @@ input { flex: 1; }
 input[aria-invalid="true"] { border-color: #a12b2b; }
 .error { color: #a12b2b; margin-top: 10px; }
 footer { font-size: 0.8rem; text-align: center; padding-top: 4px; }
-.periods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.history-controls { margin-bottom: 20px; }
+.periods { display: flex; flex-wrap: wrap; gap: 8px; }
 .periods button, .secondary { background: #fff; color: #315c42; border-color: #a9b8ac; }
 .periods button:hover, .secondary:hover { background: #edf5ec; }
 .periods button[aria-pressed="true"] { background: #315c42; color: #fff; border-color: #315c42; }

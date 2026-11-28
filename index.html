@@ -13,38 +13,7 @@
       <p class="eyebrow">МАЛЕНЬКИЕ ШАГИ КАЖДЫЙ ДЕНЬ</p>
       <h1>Мои привычки</h1>
       <p id="today" class="muted"></p>
-      <div id="periods" class="periods" role="group" aria-label="Период просмотра">
-        <button type="button" data-days="1" aria-pressed="true">Сегодня</button>
-        <button type="button" data-days="7" aria-pressed="false">7 дней</button>
-        <button type="button" data-days="14" aria-pressed="false">14 дней</button>
-        <button type="button" data-days="30" aria-pressed="false">30 дней</button>
-      </div>
-      <label for="history-date">Дата</label>
-      <input id="history-date" type="date" min="0001-01-01" aria-describedby="date-error">
-      <p id="date-error" class="error" role="alert" hidden></p>
     </header>
-
-    <section class="panel" aria-labelledby="list-title">
-      <div class="section-heading">
-        <h2 id="list-title">Сегодня</h2>
-        <p id="summary" role="status">Выполнено сегодня: 0 из 0</p>
-      </div>
-      <p id="date-range" class="muted"></p>
-      <p id="empty" class="empty">Пока нет привычек. Добавьте первую ниже.</p>
-      <p id="no-records" class="empty" hidden>За этот период выполнений нет</p>
-      <div id="habit-list">
-        <section class="category-group" aria-labelledby="useful-title">
-          <h3 id="useful-title">Полезные</h3>
-          <p id="useful-empty" class="category-empty">В этой категории пока нет привычек</p>
-          <ul id="useful-list" aria-labelledby="useful-title"></ul>
-        </section>
-        <section class="category-group" aria-labelledby="harmful-title">
-          <h3 id="harmful-title">Вредные</h3>
-          <p id="harmful-empty" class="category-empty">В этой категории пока нет привычек</p>
-          <ul id="harmful-list" aria-labelledby="harmful-title"></ul>
-        </section>
-      </div>
-    </section>
 
     <section class="panel" aria-labelledby="add-title">
       <h2 id="add-title">Новая привычка</h2>
@@ -62,6 +31,40 @@
         <p id="name-error" class="error" role="alert" hidden></p>
       </form>
     </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="history-controls">
+        <div id="periods" class="periods" role="group" aria-label="Период просмотра">
+          <button type="button" data-days="1" aria-pressed="true">Сегодня</button>
+          <button type="button" data-days="7" aria-pressed="false">7 дней</button>
+          <button type="button" data-days="14" aria-pressed="false">14 дней</button>
+          <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+        </div>
+        <label for="history-date">Дата</label>
+        <input id="history-date" type="date" min="0001-01-01" aria-describedby="date-error">
+        <p id="date-error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="section-heading">
+        <h2 id="list-title">Сегодня</h2>
+        <p id="summary" role="status">Выполнено сегодня: 0 из 0</p>
+      </div>
+      <p id="date-range" class="muted"></p>
+      <p id="empty" class="empty">Пока нет привычек. Добавьте первую в форме выше.</p>
+      <p id="no-records" class="empty" hidden>За этот период выполнений нет</p>
+      <div id="habit-list">
+        <section class="category-group" aria-labelledby="useful-title">
+          <h3 id="useful-title">Полезные</h3>
+          <p id="useful-empty" class="category-empty">В этой категории пока нет привычек</p>
+          <ul id="useful-list" aria-labelledby="useful-title"></ul>
+        </section>
+        <section class="category-group" aria-labelledby="harmful-title">
+          <h3 id="harmful-title">Вредные</h3>
+          <p id="harmful-empty" class="category-empty">В этой категории пока нет привычек</p>
+          <ul id="harmful-list" aria-labelledby="harmful-title"></ul>
+        </section>
+      </div>
+    </section>
+
     <p id="storage-error" class="error" role="alert" hidden></p>
     <footer>Ваши привычки сохраняются в этом браузере.</footer>
   </main>
